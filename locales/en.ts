@@ -327,4 +327,12 @@ export default {
       genericError: 'Something went wrong.',
     },
   },
+  alarmPrompt: {
+    title: "Heads up- drafts expire\nDon't miss Lody's reply!",
+    description: 'To receive a reminder before the reply deadline,\nconfirm notification permissions.',
+    guide: '[Settings > Apps > Clody > Notifications]',
+    notify: 'Turn On Notifications',
+    later: 'Skip for now',
+    toast: 'Reply notifications are now on!',
+  },
 };

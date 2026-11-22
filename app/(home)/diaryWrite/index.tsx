@@ -79,6 +79,7 @@ export default function DiaryWrite() {
   const [isLoadingDraft, setIsLoadingDraft] = useState(true);
   const [isReordering, setIsReordering] = useState(false);
   const setPendingToast = useStorageStore((s) => s.setPendingToast);
+  const setPendingAlarmPrompt = useStorageStore((s) => s.setPendingAlarmPrompt);
   const pendingEntryUnlockRef = useRef(false);
   // 진입 시점 스냅샷 — 변경이 없으면 뒤로가기 시 팝업 없이 나감 (v1 정책)
   const initialTextsRef = useRef(JSON.stringify(["", "", ""]));
@@ -264,6 +265,8 @@ export default function DiaryWrite() {
         dateKey,
         filledEntries.map((entry) => entry.text),
       );
+      // 홈에 돌아왔을 때 알림 설정 유도 바텀시트 노출 여부를 검사하도록 예약
+      setPendingAlarmPrompt(true);
       if (result.replyType === "DELETED" || !isDiaryWritableDate(diaryDate)) {
         goHome();
         return;
