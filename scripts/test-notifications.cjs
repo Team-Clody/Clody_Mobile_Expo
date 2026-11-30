@@ -57,7 +57,7 @@ test("untrusted URLs and route parameters cannot choose arbitrary destinations",
   assert.equal(getNotificationRoute({ url: "https://example.com", route: "/profile" }), mainRoute);
   assert.equal(getNotificationRoute({ type: "https://example.com", date: "2026-11-12" }), mainRoute);
   assert.deepEqual(getNotificationRoute({
-    type: "reply", date: "2026-11-12", url: "clodymobileexpo://profile",
+    type: "reply", date: "2026-11-12", url: "clody://profile",
     pathname: "/introduce", status: "READY_READ",
   }), {
     pathname: "/(home)/reply/[date]",

@@ -8,8 +8,8 @@ Android와 iOS 모두 React Native Firebase Messaging에서 발급한 FCM 토큰
 
 | 플랫폼 | 앱 식별자 | 설정 파일 기본 위치 | 대체 경로 환경변수 |
 | --- | --- | --- | --- |
-| Android | `com.clody.Clody_Mobile_Expo` | 프로젝트 루트의 `google-services.json` | `GOOGLE_SERVICES_JSON` |
-| iOS | `com.clody.corp` | 프로젝트 루트의 `GoogleService-Info.plist` | `GOOGLE_SERVICES_PLIST` |
+| Android | `com.sopt.clody` | 프로젝트 루트의 `google-services.json` | `GOOGLE_SERVICES_JSON` |
+| iOS | `com.Clody.Clody` | 프로젝트 루트의 `GoogleService-Info.plist` | `GOOGLE_SERVICES_PLIST` |
 
 두 환경변수는 파일 내용이 아닌 **파일 경로**를 받는다. 로컬에서는 기존 iOS 앱의 Firebase 설정 파일을 확인했으며, 현재 앱과 동일한 Bundle ID와 Firebase 프로젝트인지 확인한 파일을 사용한다. 설정 파일은 Git에 포함하지 않으므로 다른 개발 환경에는 별도로 준비해야 한다. EAS에서는 파일 유형 환경변수로 두 파일을 등록한다. iOS 파일이 없는 환경에서는 Firebase Console에서 해당 Bundle ID의 파일을 내려받아야 한다.
 

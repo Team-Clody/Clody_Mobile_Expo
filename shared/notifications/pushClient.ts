@@ -18,6 +18,11 @@ export async function getFcmToken(_options?: {
 
 export async function clearPushToken(): Promise<void> {}
 
+// Web never prompts for notifications; report granted so prompts are skipped.
+export async function checkNotificationPermission(_request = false): Promise<boolean> {
+  return true;
+}
+
 export function listenForPushNotifications(_listeners: PushListeners): () => void {
   return () => {};
 }

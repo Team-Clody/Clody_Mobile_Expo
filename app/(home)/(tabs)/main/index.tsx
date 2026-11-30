@@ -24,6 +24,8 @@ import {
   type ReplyAdRequest,
 } from "@/api/replyAPI";
 import CloverRewardBottomSheet from "@/components/CloverRewardBottomSheet";
+import AlarmPromptBottomSheet, { loadAlarmPrompt } from "@/components/AlarmPromptBottomSheet";
+import type { GetAlarmResponseDTO } from "@/api/dto/myPage/response/getAlarmResponseDTO";
 import i18n from "@/app/i18n/i18n";
 import { useAdMobRewarded } from "@/shared/ads";
 import { Toast } from "@/shared/components/Toast";
@@ -75,6 +77,9 @@ export default function Main() {
   const setShouldReopenReward = useStorageStore((s) => s.setShouldReopenReward);
   const pendingToast = useStorageStore((s) => s.pendingToast);
   const setPendingToast = useStorageStore((s) => s.setPendingToast);
+  const pendingAlarmPrompt = useStorageStore((s) => s.pendingAlarmPrompt);
+  const setPendingAlarmPrompt = useStorageStore((s) => s.setPendingAlarmPrompt);
+  const [alarmPrompt, setAlarmPrompt] = useState<GetAlarmResponseDTO | null>(null);
 
   useFocusEffect(
     useCallback(() => {
@@ -120,6 +125,15 @@ export default function Main() {
       setToast(pendingToast);
       setPendingToast(null);
     }, [pendingToast, setPendingToast]),
+  );
+
+  // 일기 보내기 후 홈 복귀 시 알림 설정 유도 바텀시트 (조건은 loadAlarmPrompt 참고)
+  useFocusEffect(
+    useCallback(() => {
+      if (!pendingAlarmPrompt) return;
+      setPendingAlarmPrompt(false);
+      void loadAlarmPrompt().then(setAlarmPrompt);
+    }, [pendingAlarmPrompt, setPendingAlarmPrompt]),
   );
 
   const [isStartingFastReplyAd, setIsStartingFastReplyAd] = useState(false);
@@ -830,6 +844,13 @@ export default function Main() {
       <CloverRewardBottomSheet
         visible={showReward}
         onClose={() => setShowReward(false)}
+      />
+      <AlarmPromptBottomSheet
+        alarm={alarmPrompt}
+        onClose={() => setAlarmPrompt(null)}
+        onSaved={() =>
+          setToast({ message: i18n.t("alarmPrompt.toast"), variant: "success" })
+        }
       />
       <Toast
         message={toast?.message ?? ""}

@@ -47,6 +47,17 @@ function hasPermission(permission: Notifications.NotificationPermissionsStatus) 
     permission.ios?.status === Notifications.IosAuthorizationStatus.EPHEMERAL;
 }
 
+/** 알림 권한 허용 여부. request=true면 미결정 상태에서 시스템 요청까지 시도 */
+export async function checkNotificationPermission(request = false): Promise<boolean> {
+  if (!isSupported()) return false;
+  let permission = await Notifications.getPermissionsAsync();
+  if (!hasPermission(permission) && permission.status === "undetermined" &&
+      permission.canAskAgain && request) {
+    permission = await Notifications.requestPermissionsAsync();
+  }
+  return hasPermission(permission);
+}
+
 async function prepareChannel() {
   if (Platform.OS !== "android") return;
   await Notifications.setNotificationChannelAsync(CHANNEL_ID, {

@@ -334,4 +334,12 @@ export default {
       genericError: '일시적인 오류가 발생했어요.',
     },
   },
+  alarmPrompt: {
+    title: '기한이 지나면\n로디의 답장을 받을 수 없어요!',
+    description: '답장 마감 전 이어쓰기 알림을 받으려면\n알림 권한이 필요해요.',
+    guide: '[설정 > 앱 > 클로디 알림 허용]',
+    notify: '알림 받기',
+    later: '다음에 하기',
+    toast: '답장 알림 설정을 완료했어요.',
+  },
 };
